@@ -1,6 +1,3 @@
-import sqlite3
-from db.tables import DB_NAME
-from db.tables import Employees
 
 
 def create_table_by_class(dataclass):
