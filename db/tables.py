@@ -1,0 +1,13 @@
+from dataclasses import dataclass
+
+DB_NAME = "remember_bot.db"
+
+
+@dataclass
+class Employees:
+    id: int = 'INTEGER PRIMARY KEY'
+    first_name: str = 'TEXT'
+    username: str = 'TEXT'
+    last_name: str = 'TEXT'
+    role: str = 'TEXT'
+    state: str = 'TEXT'
