@@ -1,29 +1,18 @@
-from telegram_app.keyboard import KeyBoardButtons
-from db.tables import Employees
 from constants.roles import Roles
 from constants.states import States
 from constants.message_text import MessageText
-from constants.button_text import ButtonText
+from db.tables import Employees
 
 
-class Application:
+class TextMessageApp:
 
     def __init__(self):
-        self.key_buttons = KeyBoardButtons()
-        self.message_text_answer = MessageText()
-        self.button_text = ButtonText()
         self.state = States()
         self.role = Roles()
+        self.message_text_answer = MessageText()
 
-    def get_keyboard(self, user: Employees, message):
-        if user.role != self.role.NEW:
-            if user.state == self.state.ADD_PR:
-                return self.key_buttons.get_return_keyboard()
+    def get_text_message_for_yourself(self, user: Employees = None):
 
-            if user.state == self.state.MAIN:
-                return self.key_buttons.get_main_keyboard()
-
-    def get_text_message(self, user: Employees = None, message=None):
         if user is None:
             return self.message_text_answer.HELLO_FOR_NEW_USER
 
@@ -36,3 +25,9 @@ class Application:
 
             if user.state == self.state.ADD_PR:
                 return self.message_text_answer.ADD_PR_MESSAGE
+
+    def get_text_message_for_your_group(self, user: Employees, message):
+        if user.state == self.state.ADD_PR:
+            return self.message_text_answer.NEED_TO_REVIEW + message.text
+        else:
+            return self.message_text_answer.MISTAKE_MESSAGE

@@ -11,3 +11,10 @@ class Employees:
     last_name: str = 'TEXT'
     role: str = 'TEXT'
     state: str = 'TEXT'
+    #team_id: str = 'INTEGER'
+
+
+@dataclass
+class Team:
+    id: int = 'INTEGER PRIMARY KEY'
+    code: str = 'TEXT'
