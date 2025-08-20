@@ -1,7 +1,24 @@
-import sqlite3
+from db.tables import Employees, DB_NAME, Team
+from db.references import team_in_employees
+from db.database import DataBase
+from db.tables import Team
 
-connection = sqlite3.connect("remember_bot.db")
-cur = connection.cursor()
-cur.execute("CREATE TABLE employees(id, name, role)")
-res = cur.execute("SELECT name FROM sqlite_master")
-res.fetchone()
+
+def create_db():
+    c = DataBase(DB_NAME)
+    c.create_table(Team())
+    ref = []
+    ref.append(team_in_employees)
+    c.create_table(Employees(), ref)
+    c.insert_in_table(Team(
+        id=1,
+        code='ADMIN',
+        name='ADMIN'
+    ))
+
+
+
+
+create_db()
+
+

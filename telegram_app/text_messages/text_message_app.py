@@ -16,8 +16,7 @@ class TextMessageApp:
         if user is None:
             return self.message_text_answer.HELLO_FOR_NEW_USER
 
-        if user.role == self.role.NEW:
-            if user.state == self.state.MAIN:
+        if user.role == self.role.NEW and user.state == self.state.MAIN:
                 return self.message_text_answer.WAITING_FOR_ADMIN
         else:
             if user.state == self.state.MAIN:

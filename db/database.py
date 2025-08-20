@@ -12,8 +12,8 @@ class DataBase:
         self.connection = sqlite3.connect(db_name)
         self.cursor = self.connection.cursor()
 
-    def create_table(self, table_class):
-        self.cursor.execute(create_table_by_class(table_class))
+    def create_table(self, table_class, references_list=[]):
+        self.cursor.execute(create_table_by_class(table_class, references_list))
 
     def insert_in_table(self, table_class):
         self.cursor.execute(insert_into_table_by_class(table_class))

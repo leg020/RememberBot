@@ -1,11 +1,13 @@
 
 
-def create_table_by_class(dataclass):
+def create_table_by_class(dataclass, references_list=[]):
     string = ''
     for index, i in enumerate(dataclass.__dict__):
         string = f"{string}{i} {dataclass.__dict__[i]}"
         if not (index == len(dataclass.__dict__) - 1):
             string = f"{string}, "
+    for ref in references_list:
+        string = string + ref
     string = f"CREATE TABLE {dataclass.__class__.__name__}({string})"
     return string
 

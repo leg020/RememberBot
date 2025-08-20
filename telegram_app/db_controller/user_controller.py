@@ -28,7 +28,8 @@ class UserController:
                     username=self.message.from_user.username,
                     last_name=self.message.from_user.last_name,
                     state=self.states.MAIN,
-                    role=self.roles.NEW
+                    role=self.roles.NEW,
+                    team_id=1
                 )
             )
             self.user = self.db.select_from_table(Employees(), id=self.message.from_user.id)[0]
@@ -57,7 +58,7 @@ class UserController:
                 self.user.state == self.states.ADD_PR and \
                 self.message.text != self.button_text.CREATE_PR_BUTTON:
 
-            self.user_list = self.db.select_from_table(Employees(), role=self.user.role)
+            self.user_list = self.db.select_from_table(Employees(), role=self.user.role, team_id=self.user.team_id)
 
             element_index = None
             for index, item in enumerate(self.user_list):
