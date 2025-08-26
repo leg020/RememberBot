@@ -19,3 +19,4 @@ class Team:
     id: int = 'INTEGER PRIMARY KEY'
     code: str = 'TEXT'
     name: str = 'TEXT'
+    is_edit: int = 'INTEGER'

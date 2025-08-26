@@ -16,5 +16,8 @@ class KeyBoardApp:
             if user.state == self.state.ADD_PR:
                 return self.key_buttons.get_return_keyboard()
 
-            if user.state == self.state.MAIN:
+            if user.state == self.state.MAIN and user.role != self.role.ADMIN:
                 return self.key_buttons.get_main_keyboard()
+
+            if user.state == self.state.MAIN and user.role == self.role.ADMIN:
+                return self.key_buttons.get_main_admin_keyboard()

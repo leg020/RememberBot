@@ -13,7 +13,8 @@ def create_db():
     c.insert_in_table(Team(
         id=1,
         code='ADMIN',
-        name='ADMIN'
+        name='ADMIN',
+        is_edit=0
     ))
 
 

@@ -5,3 +5,4 @@ from dataclasses import dataclass
 class ButtonText:
     CREATE_PR_BUTTON = "Режим отправки ПРов"
     RETURN = 'Назад'
+    ADD_NEW_TEAM = 'Создать новую команду'
