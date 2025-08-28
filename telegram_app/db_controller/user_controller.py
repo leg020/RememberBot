@@ -1,9 +1,10 @@
-from db.tables import Employees, DB_NAME
+from db.tables import Employees, DB_NAME, Team
 from constants.roles import Roles
 from constants.states import States
 from constants.button_text import ButtonText
 from db.database import DataBase
 from constants.message_text import MessageText
+import uuid
 
 
 class UserController:
@@ -21,6 +22,7 @@ class UserController:
 
     def add_new_user(self):
         if not self.user:
+
             self.db.insert_in_table(
                 Employees(
                     id=self.message.from_user.id,
@@ -29,7 +31,7 @@ class UserController:
                     last_name=self.message.from_user.last_name,
                     state=self.states.MAIN,
                     role=self.roles.NEW,
-                    team_id=1
+                    team_id=self.db.select_from_table(Team(), code='ADMIN')[0].id
                 )
             )
             self.user = self.db.select_from_table(Employees(), id=self.message.from_user.id)[0]
@@ -41,6 +43,30 @@ class UserController:
 
         if self.message.text == self.button_text.RETURN and self.user.state == self.states.ADD_PR:
             self.user.state = self.states.MAIN
+
+        if self.user.role == self.roles.ADMIN:
+            if self.message.text == self.button_text.ADD_NEW_TEAM:
+                self.user.state = self.states.ADD_TEAM_NAME
+
+            elif self.user.state in (
+                    self.states.ADD_TEAM_NAME,
+                    self.states.ADD_TEAM_CODE,
+                    self.states.SAVE_TEAM_NAME,
+                    self.states.SAVE_TEAM_NAME
+                    ) and self.message.text == self.button_text.RETURN:
+                self.user.state = self.states.MAIN
+
+            elif self.user.state == self.states.ADD_TEAM_NAME:
+                self.user.state = self.states.SAVE_TEAM_NAME
+
+            elif self.user.state == self.states.SAVE_TEAM_NAME:
+                self.user.state = self.states.ADD_TEAM_CODE
+
+            elif self.user.state == self.states.ADD_TEAM_CODE:
+                self.user.state = self.states.SAVE_TEAM_CODE
+
+            elif self.user.state == self.states.SAVE_TEAM_CODE:
+                self.user.state = self.states.MAIN
 
     def change_user_role(self):
 
@@ -68,3 +94,35 @@ class UserController:
 
             if element_index is not None:
                 del self.user_list[element_index]
+
+    def add_new_team(self):
+        new_teams_list = self.db.select_from_table(Team(), is_edit=1)
+        new_team = new_teams_list[0] if len(new_teams_list) > 0 else None
+        if self.user.role == self.roles.ADMIN and \
+                self.user.state == self.states.ADD_TEAM_NAME and \
+                self.message.text == self.button_text.ADD_NEW_TEAM and \
+                new_team is None:
+
+            self.db.insert_in_table(
+                Team(
+                    id=str(uuid.uuid4()),
+                    code='NEW',
+                    name='NEW',
+                    is_edit=1
+                )
+            )
+
+        elif self.user.role == self.roles.ADMIN and \
+                (self.user.state in (
+                    self.states.MAIN
+                )) and \
+                self.message.text == self.button_text.RETURN:
+            self.db.delete_from_table(Team(), is_edit=1)
+
+        elif self.user.role == self.roles.ADMIN and self.message.text is not None and new_team is not None:
+            if self.user.state == self.states.SAVE_TEAM_NAME:
+                new_team.name = self.message.text
+            elif self.user.state == self.states.SAVE_TEAM_CODE:
+                new_team.code = self.message.text
+                new_team.is_edit = 0
+            self.db.update_in_table_by_class(new_team, id=str(new_team.id))

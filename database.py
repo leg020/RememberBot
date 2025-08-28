@@ -2,6 +2,7 @@ from db.tables import Employees, DB_NAME, Team
 from db.references import team_in_employees
 from db.database import DataBase
 from db.tables import Team
+import uuid
 
 
 def create_db():
@@ -11,7 +12,7 @@ def create_db():
     ref.append(team_in_employees)
     c.create_table(Employees(), ref)
     c.insert_in_table(Team(
-        id=1,
+        id=str(uuid.uuid4()),
         code='ADMIN',
         name='ADMIN',
         is_edit=0

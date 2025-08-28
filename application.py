@@ -18,6 +18,7 @@ def get_text_messages(message):
     user_controller.change_user_state()
     user_controller.change_user_role()
     user_controller.set_user_in_db()
+    user_controller.add_new_team()
 
     bot.send_message(
         user_controller.user.id,

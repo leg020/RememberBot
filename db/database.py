@@ -3,7 +3,8 @@ from copy import deepcopy
 from db.scripts import create_table_by_class, \
     insert_into_table_by_class, \
     select_from_table_by_class, \
-    update_in_table_by_class
+    update_in_table_by_class, \
+    delete_from_table_by_class
 
 
 class DataBase:
@@ -28,6 +29,10 @@ class DataBase:
                 c[class_item] = item_from_db[index]
             data.append(deepcopy(table_class))
         return data
+
+    def delete_from_table(self, table_class, **kwargs):
+        self.cursor.execute(delete_from_table_by_class(table_class, kwargs))
+        self.connection.commit()
 
     def update_in_table_by_class(self, table_class, **kwargs):
         self.cursor.execute(update_in_table_by_class(table_class, kwargs))

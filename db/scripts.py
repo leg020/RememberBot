@@ -54,7 +54,20 @@ def update_in_table_by_class(dataclass, kwargs):
     if len(kwargs.keys()) != 0:
         string = f'{string} WHERE'
         for index, i in enumerate(kwargs):
-            string = f'{string} {i}={kwargs[i]}'
+            param = kwargs[i]
+            if isinstance(param, str):
+                param = f"'{param}'"
+            string = f'{string} {i}={param}'
             if not (index == len(kwargs) - 1):
                 string = f"{string} AND"
+    return string
+
+
+def delete_from_table_by_class(dataclass, kwargs):
+    string = f'DELETE FROM {dataclass.__class__.__name__}'
+    string = f'{string} WHERE'
+    for index, i in enumerate(kwargs):
+        string = f'{string} {i}={kwargs[i]}'
+        if not (index == len(kwargs) - 1):
+            string = f"{string} AND"
     return string

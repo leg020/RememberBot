@@ -25,6 +25,18 @@ class TextMessageApp:
             if user.state == self.state.ADD_PR:
                 return self.message_text_answer.ADD_PR_MESSAGE
 
+            if user.state == self.state.ADD_TEAM_NAME:
+                return self.message_text_answer.ADD_TEAM_NAME
+
+            if user.state == self.state.SAVE_TEAM_NAME:
+                return self.message_text_answer.SAVE_TEAM_NAME
+
+            if user.state == self.state.ADD_TEAM_CODE:
+                return self.message_text_answer.ADD_TEAM_CODE
+
+            if user.state == self.state.SAVE_TEAM_CODE:
+                return self.message_text_answer.CREATED_TEAM
+
     def get_text_message_for_your_group(self, user: Employees, message):
         if user.state == self.state.ADD_PR:
             return self.message_text_answer.NEED_TO_REVIEW + message.text
