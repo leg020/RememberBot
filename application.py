@@ -22,8 +22,8 @@ def get_text_messages(message):
 
     bot.send_message(
         user_controller.user.id,
-        text_message.get_text_message_for_yourself(user=user_controller.user),
-        reply_markup=keyboard.get_keyboard(user=user_controller.user)
+        text_message.get_text_message_for_yourself(user=user_controller.user, new_user=user_controller.user_list[0]),
+        reply_markup=keyboard.get_keyboard(user=user_controller.user, teams=user_controller.team_list)
     )
 
     user_controller.get_user_list_by_same_role()

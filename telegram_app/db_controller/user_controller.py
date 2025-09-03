@@ -19,6 +19,7 @@ class UserController:
         self.message = message
         self.user_list = self.db.select_from_table(Employees(), id=message.from_user.id)
         self.user = self.user_list[0] if len(self.user_list) > 0 else None
+        self.team_list = []
 
     def add_new_user(self):
         if not self.user:
@@ -48,12 +49,19 @@ class UserController:
             if self.message.text == self.button_text.ADD_NEW_TEAM:
                 self.user.state = self.states.ADD_TEAM_NAME
 
+            elif self.message.text == self.button_text.ADD_NEW_USER:
+                self.user_list = self.db.select_from_table(Employees(), role=self.roles.NEW)
+                if self.user_list:
+                    self.user.state = self.states.ADD_NEW_USER_TEAM
+                    self.team_list = self.db.select_from_table(Team())
+
             elif self.user.state in (
                     self.states.ADD_TEAM_NAME,
                     self.states.ADD_TEAM_CODE,
                     self.states.SAVE_TEAM_NAME,
-                    self.states.SAVE_TEAM_NAME
-                    ) and self.message.text == self.button_text.RETURN:
+                    self.states.SAVE_TEAM_CODE,
+                    self.states.NEW_USER_SAVED
+                    ) and self.message.text in (self.button_text.RETURN, self.button_text.COMPLETE_CREATING_TEAM):
                 self.user.state = self.states.MAIN
 
             elif self.user.state == self.states.ADD_TEAM_NAME:
@@ -65,8 +73,20 @@ class UserController:
             elif self.user.state == self.states.ADD_TEAM_CODE:
                 self.user.state = self.states.SAVE_TEAM_CODE
 
-            elif self.user.state == self.states.SAVE_TEAM_CODE:
-                self.user.state = self.states.MAIN
+            elif self.user.state == self.states.ADD_NEW_USER_TEAM:
+                team_for_new_user = self.db.select_from_table(Team(), code=self.message.text)
+                self.user_list = self.db.select_from_table(Employees(), role=self.roles.NEW)
+                if team_for_new_user and self.user_list:
+                    self.user_list[0].team_id = team_for_new_user[0].id
+                    self.db.update_in_table_by_class(self.user_list[0], id=self.user_list[0].id)
+                    self.user.state = self.states.ADD_NEW_USER_ROLE
+
+            elif self.user.state == self.states.ADD_NEW_USER_ROLE:
+                self.user_list = self.db.select_from_table(Employees(), role=self.roles.NEW)
+                if self.user_list and self.message.text in list(self.roles.__dict__.values()):
+                    self.user_list[0].role = self.message.text
+                    self.db.update_in_table_by_class(self.user_list[0], id=self.user_list[0].id)
+                    self.user.state = self.states.NEW_USER_SAVED
 
     def change_user_role(self):
 

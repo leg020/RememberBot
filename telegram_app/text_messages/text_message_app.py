@@ -11,7 +11,7 @@ class TextMessageApp:
         self.role = Roles()
         self.message_text_answer = MessageText()
 
-    def get_text_message_for_yourself(self, user: Employees = None):
+    def get_text_message_for_yourself(self, user: Employees = None, new_user: Employees = None):
 
         if user is None:
             return self.message_text_answer.HELLO_FOR_NEW_USER
@@ -36,6 +36,15 @@ class TextMessageApp:
 
             if user.state == self.state.SAVE_TEAM_CODE:
                 return self.message_text_answer.CREATED_TEAM
+
+            if user.state == self.state.ADD_NEW_USER_TEAM:
+                return self.message_text_answer.ADD_NEW_USER_TEAM + f'{new_user.first_name} {new_user.last_name}'
+
+            if user.state == self.state.ADD_NEW_USER_ROLE:
+                return self.message_text_answer.ADD_NEW_USER_ROLE + f'{new_user.first_name} {new_user.last_name}'
+
+            if user.state == self.state.NEW_USER_SAVED:
+                return self.message_text_answer.NEW_USER_SAVED
 
     def get_text_message_for_your_group(self, user: Employees, message):
         if user.state == self.state.ADD_PR:

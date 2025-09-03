@@ -4,7 +4,13 @@ from dataclasses import dataclass
 class States:
     MAIN: str = 'MAIN'
     ADD_PR: str = 'ADD_PR'
+
     ADD_TEAM_NAME = 'ADD_TEAM_NAME'
     ADD_TEAM_CODE = 'ADD_TEAM_CODE'
     SAVE_TEAM_NAME = 'SAVE_TEAM_NAME'
     SAVE_TEAM_CODE = 'SAVE_TEAM_CODE'
+
+    ADD_NEW_USER_TEAM = 'ADD_NEW_USER_TEAM'
+    ADD_NEW_USER_ROLE = 'ADD_NEW_USER_ROLE'
+    NEW_USER_SAVED = 'NEW_USER_SAVED'
+
