@@ -1,0 +1,431 @@
+[
+  {
+    "number": "OTLUSL-7730",
+    "parent": {
+      "identifier": "DIGCRPR-5496",
+      "name": "Третья линия сопровождения 2025.4 [ОУ]",
+      "iconUrl": "/api/v1/icons/task-feature",
+      "viewText": "Третья линия сопровождения 2025.4 [ОУ]",
+      "viewVariant": "icon",
+      "number": "DIGCRPR-5496",
+      "state": "Normal",
+      "type": {
+        "identifier": "feature",
+        "name": "Фича",
+        "iconUrl": "/api/v1/icons/task-feature",
+        "viewText": "Фича",
+        "viewColor": "Special/Static Violet",
+        "viewVariant": "icon",
+        "parentTypes": [
+          {
+            "identifier": "epic",
+            "name": "Эпик",
+            "iconUrl": "/api/v1/icons/task-epic",
+            "viewText": "Эпик",
+            "viewColor": "Special/Static Orange",
+            "viewVariant": "icon"
+          }
+        ],
+        "childrenTypes": [
+          {
+            "identifier": "story",
+            "name": "История",
+            "iconUrl": "/api/v1/icons/task-story",
+            "viewText": "История",
+            "viewColor": "Special/Static Green",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "task",
+            "name": "Задача",
+            "iconUrl": "/api/v1/icons/task-task",
+            "viewText": "Задача",
+            "viewColor": "Special/Static Cyan",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "defect",
+            "name": "Дефект",
+            "iconUrl": "/api/v1/icons/task-bug",
+            "viewText": "Дефект",
+            "viewColor": "Special/Static Red",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "subtask",
+            "name": "Подзадача",
+            "iconUrl": "/api/v1/icons/task-subtask",
+            "viewText": "Подзадача",
+            "viewColor": "Special/Static Turquoise",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "taskRun",
+            "name": "Task RUN",
+            "iconUrl": "/api/v1/icons/task-task",
+            "viewText": "Task RUN",
+            "viewColor": "Special/Static Cyan",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "storyBFKO",
+            "name": "История БФКО",
+            "iconUrl": "/api/v1/icons/task-story",
+            "viewText": "История БФКО",
+            "viewColor": "Special/Static Green",
+            "viewVariant": "icon"
+          }
+        ]
+      },
+      "priority": {
+        "identifier": "average",
+        "name": "Средний",
+        "iconUrl": "/api/v1/icons/priority-medium",
+        "viewText": "Средний",
+        "viewColor": "Attention/Attention 60",
+        "viewVariant": "icon"
+      },
+      "status": {
+        "identifier": "created",
+        "name": "Создано",
+        "viewText": "Создано",
+        "viewColor": "Neutral/Neutral 40",
+        "viewVariant": "badge",
+        "categoryCode": "new",
+        "categoryName": "Открыта"
+      }
+    },
+    "type": {
+      "identifier": "task",
+      "name": "Задача",
+      "iconUrl": "/api/v1/icons/task-task",
+      "viewText": "Задача",
+      "viewColor": "Special/Static Cyan",
+      "viewVariant": "icon",
+      "parentTypes": [
+        {
+          "identifier": "epic",
+          "name": "Эпик",
+          "iconUrl": "/api/v1/icons/task-epic",
+          "viewText": "Эпик",
+          "viewColor": "Special/Static Orange",
+          "viewVariant": "icon"
+        },
+        {
+          "identifier": "feature",
+          "name": "Фича",
+          "iconUrl": "/api/v1/icons/task-feature",
+          "viewText": "Фича",
+          "viewColor": "Special/Static Violet",
+          "viewVariant": "icon"
+        }
+      ],
+      "childrenTypes": [
+        {
+          "identifier": "subtask",
+          "name": "Подзадача",
+          "iconUrl": "/api/v1/icons/task-subtask",
+          "viewText": "Подзадача",
+          "viewColor": "Special/Static Turquoise",
+          "viewVariant": "icon"
+        }
+      ]
+    },
+    "status": {
+      "identifier": "closed",
+      "name": "Закрыто",
+      "viewText": "Закрыто",
+      "viewColor": "Success/Success 40",
+      "viewVariant": "badge",
+      "categoryCode": "final",
+      "categoryName": "Решена"
+    },
+    "state": "Normal",
+    "priority": {
+      "identifier": "average",
+      "name": "Средний",
+      "iconUrl": "/api/v1/icons/priority-medium",
+      "viewText": "Средний",
+      "viewColor": "Attention/Attention 60",
+      "viewVariant": "icon"
+    },
+    "name": "[Аналитика] [ОУ] анализ новых ОУ",
+    "createDate": "2025-09-23T17:05:50Z",
+    "assignee": {
+      "identifier": "vtb4101026@corp.dev.vtb",
+      "name": "Прядунец Антон Борисович",
+      "viewText": "ПА",
+      "viewColor": "Special/Static Cyan",
+      "viewVariant": "avatar"
+    },
+    "owner": {
+      "identifier": "vtb4101026@corp.dev.vtb",
+      "name": "Прядунец Антон Борисович",
+      "viewText": "ПА",
+      "viewColor": "Special/Static Cyan",
+      "viewVariant": "avatar"
+    },
+    "dueDate": "2025-10-07",
+    "estimation": 57600,
+    "rank": "0|q5ehwv:",
+    "attachments": [],
+    "streamConsumer": [
+      {
+        "identifier": "Цифровой кредитный процесс КИБ",
+        "name": "Цифровой кредитный процесс КИБ",
+        "viewText": "Цифровой кредитный процесс КИБ",
+        "viewVariant": "avatar"
+      }
+    ],
+    "projectConsumer": [
+      "66e28a89-8425-4f38-bb41-9f38c4c737df"
+    ],
+    "label": [
+      {
+        "id": 88206,
+        "name": "anton_10_25",
+        "color": "Special/Static Light Violet"
+      }
+    ],
+    "resolution": {
+      "identifier": "Готово",
+      "name": "Готово",
+      "viewText": "Готово",
+      "viewVariant": "avatar"
+    },
+    "archTaskReason": {
+      "identifier": "Прочие архитектурные задачи",
+      "name": "Прочие архитектурные задачи",
+      "viewText": "Прочие архитектурные задачи",
+      "viewVariant": "avatar"
+    },
+    "streamOwner": [
+      {
+        "identifier": "Цифровой кредитный процесс КИБ",
+        "name": "Цифровой кредитный процесс КИБ",
+        "viewText": "Цифровой кредитный процесс КИБ",
+        "viewVariant": "avatar"
+      }
+    ],
+    "systems": [
+      {
+        "identifier": "1246 Digital Credit",
+        "name": "1246 Digital Credit",
+        "viewText": "1246 Digital Credit",
+        "viewVariant": "avatar"
+      }
+    ],
+    "id": "9048318"
+  },
+  {
+    "number": "OTLUSL-7579",
+    "parent": {
+      "identifier": "DIGCRPR-5496",
+      "name": "Третья линия сопровождения 2025.4 [ОУ]",
+      "iconUrl": "/api/v1/icons/task-feature",
+      "viewText": "Третья линия сопровождения 2025.4 [ОУ]",
+      "viewVariant": "icon",
+      "number": "DIGCRPR-5496",
+      "state": "Normal",
+      "type": {
+        "identifier": "feature",
+        "name": "Фича",
+        "iconUrl": "/api/v1/icons/task-feature",
+        "viewText": "Фича",
+        "viewColor": "Special/Static Violet",
+        "viewVariant": "icon",
+        "parentTypes": [
+          {
+            "identifier": "epic",
+            "name": "Эпик",
+            "iconUrl": "/api/v1/icons/task-epic",
+            "viewText": "Эпик",
+            "viewColor": "Special/Static Orange",
+            "viewVariant": "icon"
+          }
+        ],
+        "childrenTypes": [
+          {
+            "identifier": "story",
+            "name": "История",
+            "iconUrl": "/api/v1/icons/task-story",
+            "viewText": "История",
+            "viewColor": "Special/Static Green",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "task",
+            "name": "Задача",
+            "iconUrl": "/api/v1/icons/task-task",
+            "viewText": "Задача",
+            "viewColor": "Special/Static Cyan",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "defect",
+            "name": "Дефект",
+            "iconUrl": "/api/v1/icons/task-bug",
+            "viewText": "Дефект",
+            "viewColor": "Special/Static Red",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "subtask",
+            "name": "Подзадача",
+            "iconUrl": "/api/v1/icons/task-subtask",
+            "viewText": "Подзадача",
+            "viewColor": "Special/Static Turquoise",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "taskRun",
+            "name": "Task RUN",
+            "iconUrl": "/api/v1/icons/task-task",
+            "viewText": "Task RUN",
+            "viewColor": "Special/Static Cyan",
+            "viewVariant": "icon"
+          },
+          {
+            "identifier": "storyBFKO",
+            "name": "История БФКО",
+            "iconUrl": "/api/v1/icons/task-story",
+            "viewText": "История БФКО",
+            "viewColor": "Special/Static Green",
+            "viewVariant": "icon"
+          }
+        ]
+      },
+      "priority": {
+        "identifier": "average",
+        "name": "Средний",
+        "iconUrl": "/api/v1/icons/priority-medium",
+        "viewText": "Средний",
+        "viewColor": "Attention/Attention 60",
+        "viewVariant": "icon"
+      },
+      "status": {
+        "identifier": "created",
+        "name": "Создано",
+        "viewText": "Создано",
+        "viewColor": "Neutral/Neutral 40",
+        "viewVariant": "badge",
+        "categoryCode": "new",
+        "categoryName": "Открыта"
+      }
+    },
+    "type": {
+      "identifier": "task",
+      "name": "Задача",
+      "iconUrl": "/api/v1/icons/task-task",
+      "viewText": "Задача",
+      "viewColor": "Special/Static Cyan",
+      "viewVariant": "icon",
+      "parentTypes": [
+        {
+          "identifier": "epic",
+          "name": "Эпик",
+          "iconUrl": "/api/v1/icons/task-epic",
+          "viewText": "Эпик",
+          "viewColor": "Special/Static Orange",
+          "viewVariant": "icon"
+        },
+        {
+          "identifier": "feature",
+          "name": "Фича",
+          "iconUrl": "/api/v1/icons/task-feature",
+          "viewText": "Фича",
+          "viewColor": "Special/Static Violet",
+          "viewVariant": "icon"
+        }
+      ],
+      "childrenTypes": [
+        {
+          "identifier": "subtask",
+          "name": "Подзадача",
+          "iconUrl": "/api/v1/icons/task-subtask",
+          "viewText": "Подзадача",
+          "viewColor": "Special/Static Turquoise",
+          "viewVariant": "icon"
+        }
+      ]
+    },
+    "status": {
+      "identifier": "closed",
+      "name": "Закрыто",
+      "viewText": "Закрыто",
+      "viewColor": "Success/Success 40",
+      "viewVariant": "badge",
+      "categoryCode": "final",
+      "categoryName": "Решена"
+    },
+    "state": "Normal",
+    "priority": {
+      "identifier": "average",
+      "name": "Средний",
+      "iconUrl": "/api/v1/icons/priority-medium",
+      "viewText": "Средний",
+      "viewColor": "Attention/Attention 60",
+      "viewVariant": "icon"
+    },
+    "name": "Текущая деятельность 2025.4.1",
+    "createDate": "2025-09-04T09:10:31Z",
+    "assignee": {
+      "identifier": "vtb50641910@corp.dev.vtb",
+      "name": "Авдеев Александр Юрьевич",
+      "viewText": "АА",
+      "viewColor": "Special/Static Green",
+      "viewVariant": "avatar"
+    },
+    "owner": {
+      "identifier": "vtb4096822@corp.dev.vtb",
+      "name": "Парамузова Юлия Сергеевна",
+      "viewText": "ПЮ",
+      "viewColor": "Special/Static Light Orange",
+      "viewVariant": "avatar"
+    },
+    "dueDate": "2025-10-07",
+    "estimation": 28800,
+    "rank": "0|q6sfpo:",
+    "attachments": [],
+    "streamConsumer": [
+      {
+        "identifier": "Цифровой кредитный процесс КИБ",
+        "name": "Цифровой кредитный процесс КИБ",
+        "viewText": "Цифровой кредитный процесс КИБ",
+        "viewVariant": "avatar"
+      }
+    ],
+    "projectConsumer": [
+      "66e28a89-8425-4f38-bb41-9f38c4c737df"
+    ],
+    "resolution": {
+      "identifier": "Готово",
+      "name": "Готово",
+      "viewText": "Готово",
+      "viewVariant": "avatar"
+    },
+    "archTaskReason": {
+      "identifier": "Прочие архитектурные задачи",
+      "name": "Прочие архитектурные задачи",
+      "viewText": "Прочие архитектурные задачи",
+      "viewVariant": "avatar"
+    },
+    "streamOwner": [
+      {
+        "identifier": "Цифровой кредитный процесс КИБ",
+        "name": "Цифровой кредитный процесс КИБ",
+        "viewText": "Цифровой кредитный процесс КИБ",
+        "viewVariant": "avatar"
+      }
+    ],
+    "systems": [
+      {
+        "identifier": "1246 Digital Credit",
+        "name": "1246 Digital Credit",
+        "viewText": "1246 Digital Credit",
+        "viewVariant": "avatar"
+      }
+    ],
+    "id": "8723300"
+  }
+]
